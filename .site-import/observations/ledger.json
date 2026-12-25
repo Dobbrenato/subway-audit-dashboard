@@ -46,6 +46,30 @@
       "item": "Reduced motion",
       "status": "passed",
       "notes": "Captured source stylesheet contains a reduced-motion rule disabling repeated CTA pulse."
+    },
+    {
+      "item": "Visible video control",
+      "trigger": "Click video center to pause; click again to resume",
+      "expected": "Playback pauses then advances",
+      "status": "passed",
+      "layouts": [
+        "desktop",
+        "phone"
+      ],
+      "evidence": [
+        "source-1280-sound.json",
+        "source-390-sound.json",
+        "preview-1280-sound.json",
+        "preview-390-sound.json"
+      ]
+    },
+    {
+      "item": "Checkout click",
+      "trigger": "Click revealed PULAR A FILA",
+      "expected": "External checkout URL with original query",
+      "status": "passed",
+      "layout": "phone",
+      "notes": "Navigation intercepted before contacting checkout; confirmed utm_source=import-check survived."
     }
   ],
   "assets": [
