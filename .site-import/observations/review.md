@@ -17,3 +17,6 @@ The original link starts hidden and is revealed after 45 seconds of accumulated 
 
 ## Scope limits
 The page reproduces the source's payment-confirmation text; it does not verify an actual payment. The external checkout remains on Kubopay. Source Facebook and UTMify tracking scripts were not copied by the importer and are not verified. VTurb remains an external hosted player rather than a static image fallback.
+
+## Confirmed interaction results
+Desktop and phone video-center clicks pause and resume the source and preview video. Continuous playback, API pause/resume and 45-second checkout reveal passed on the source at both sizes and on the preview desktop. The preview phone checkout reveal and user click also passed in a separate check; navigation was intercepted before any external payment request. All three retained tests pass.
