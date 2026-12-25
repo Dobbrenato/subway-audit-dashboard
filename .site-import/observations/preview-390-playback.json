@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "href": "https://kubopay.online/checkout/saque-instantaneo-ac3112?utm_source=import-check",
+  "viewport": [
+    390,
+    844
+  ],
+  "playback": {
+    "time": 0.014825,
+    "paused": false,
+    "play": "function",
+    "pause": "function",
+    "props": [
+      "constructor",
+      "$",
+      "alreadyPlayed",
+      "conversionKey",
+      "currentTime",
+      "duration",
+      "inResume",
+      "inSmartAutoPlay",
+      "paused",
+      "currentSpeed",
+      "played",
+      "volume",
+      "priority",
+      "addEventListener",
+      "connectedCallback",
+      "disconnectedCallback",
+      "displayHiddenElements",
+      "willUpdate",
+      "fullscreen",
+      "onTime",
+      "reload",
+      "render",
+      "seek",
+      "setVolume",
+      "shouldUpdate",
+      "speed",
+      "firstUpdated",
+      "config",
+      "customConfig",
+      "trackingParamsOverride",
+      "trackingParamsIgnore",
+      "fluid",
+      "hasPreloadSlot",
+      "originalId",
+      "pauseOneTouch"
+    ]
+  }
+}

@@ -32,7 +32,13 @@
     {
       "item": "Video playback and pause",
       "status": "passed",
-      "notes": "Source and preview desktop/phone player clicks pause and resume playback. Real playback and 45-second reveal verified on desktop; separate phone check verified the reveal and intercepted checkout destination."
+      "notes": "Passed on source and preview at both desktop and phone sizes: advancing real playback, pause/resume, 45-second checkout reveal and preserved destination query.",
+      "evidence": [
+        "source-1280-playback.json",
+        "source-390-playback.json",
+        "preview-1280-playback.json",
+        "preview-390-playback.json"
+      ]
     },
     {
       "item": "PULAR A FILA",
@@ -40,7 +46,13 @@
       "expected": "Reveal checkout link; preserve query string",
       "status": "passed",
       "destination": "https://kubopay.online/checkout/saque-instantaneo-ac3112",
-      "notes": "Source and preview desktop/phone player clicks pause and resume playback. Real playback and 45-second reveal verified on desktop; separate phone check verified the reveal and intercepted checkout destination."
+      "notes": "Passed on source and preview at both desktop and phone sizes: advancing real playback, pause/resume, 45-second checkout reveal and preserved destination query.",
+      "evidence": [
+        "source-1280-playback.json",
+        "source-390-playback.json",
+        "preview-1280-playback.json",
+        "preview-390-playback.json"
+      ]
     },
     {
       "item": "Reduced motion",
