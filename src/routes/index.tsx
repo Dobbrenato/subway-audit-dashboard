@@ -1,16 +1,24 @@
 import type { CSSProperties } from "react";
-import { useEffect } from "react";
+import { createElement, useEffect, useState } from "react";
+import { advancePlayback, type PlaybackProgress } from "../lib/playback-progress";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Pagamento confirmado" }] }),
+  head: () => ({ meta: [
+    { title: "Pagamento confirmado" },
+    { name: "description", content: "O seu pagamento foi processado. Assista ao vídeo para continuar." },
+    { property: "og:title", content: "Pagamento confirmado" },
+    { property: "og:description", content: "O seu pagamento foi processado. Assista ao vídeo para continuar." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   staticData: { importedDocument: { html: { "lang": "pt-AO" }, body: {  } } },
   component: Index,
 });
 
 function Index() {
-  useImportedLayout();
+  const { revealed, checkout } = useImportedLayout();
   return (
     <>
       <style>{capturedCSS}</style>
@@ -25,40 +33,78 @@ function Index() {
         <h1 className="items-center flex text-[clamp(34px,10.5vw,56px)] italic font-black gap-[10px] justify-center tracking-[-0.02em] leading-none whitespace-nowrap"><span className="sl inline-flex gap-[3px]" aria-hidden="true"><i className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--red) block h-[0.8em] w-[5px]" /><i className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--red) block h-[0.8em] w-[5px]" /></span>Parabéns!<span className="sl inline-flex gap-[3px]" aria-hidden="true"><i className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--red) block h-[0.8em] w-[5px]" /><i className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--red) block h-[0.8em] w-[5px]" /></span></h1>
         <p className="sub text-[clamp(17px,4.9vw,24px)] font-medium leading-tight text-center">O seu <b className="text-(--yellow) font-extrabold">pagamento</b> foi processado.</p>
         <div className="video bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-black rounded-[14px] flex-none overflow-hidden">
-          <div data-ce="vturb-smartplayer" className="block [width:100%]" style={{ margin: "0px auto", maxWidth: "var(--player-vertical-width, 400px)", "--style-background-80": "#1890FFcc", "--style-foreground-80": "#FFFFFFcc" } as CSSProperties} id="vid-6afb085a33e301bfa50d118b" data-site-import-responsive="18" {...({ "original-id": "vid-6afb085a33e301bfa50d118b", "vturb-player-intersection-element": "" } as any)}>
-            <div className="relative [width:100%] [z-index:0]" style={{ padding: "177.22% 0px 0px" }}>
-              <img className="absolute [top:0px] [left:0px] [width:100%] [height:100%] object-cover block" src="/site-assets/8418c1594a1a33f3.jpg" />
-            </div>
-          </div>
+          {createElement("vturb-smartplayer", {
+            id: "vid-6afb085a33e301bfa50d118b",
+            style: { display: "block", margin: "0 auto", width: "100%", maxWidth: "400px" } as CSSProperties,
+          })}
         </div>
         <div className="cta-zone items-center flex flex-none justify-center w-full">
-          <a className="cta items-center [background:linear-gradient(180deg,#ffe24d,var(--yellow))] rounded-[16px] text-[#111111] text-[clamp(18px,5.2vw,24px)] font-black gap-[10px] justify-center tracking-[0.01em] max-w-[440px] text-center no-underline uppercase w-full" href="https://kubopay.online/checkout/saque-instantaneo-ac3112" id="cta" rel="noopener">{"\n      "}<svg className="flex-none h-[1.1em] w-[1.1em]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1 4 13.5h6.2L9 23l10-13.2h-6.4z" /></svg>{"\n      "}<span>PULAR A FILA</span>{"\n      "}<svg className="flex-none h-[1.1em] w-[1.1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" /></svg>{"\n    "}</a>
+          <a className="cta items-center [background:linear-gradient(180deg,#ffe24d,var(--yellow))] rounded-[16px] text-[#111111] text-[clamp(18px,5.2vw,24px)] font-black gap-[10px] justify-center tracking-[0.01em] max-w-[440px] text-center no-underline uppercase w-full" href={checkout} hidden={!revealed} aria-hidden={!revealed} tabIndex={revealed ? undefined : -1} id="cta" rel="noopener">{"\n      "}<svg className="flex-none h-[1.1em] w-[1.1em]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 1 4 13.5h6.2L9 23l10-13.2h-6.4z" /></svg>{"\n      "}<span>PULAR A FILA</span>{"\n      "}<svg className="flex-none h-[1.1em] w-[1.1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5" /></svg>{"\n    "}</a>
         </div>
       </main>
-      <video className="fixed [top:-1px] [left:-1px] [width:1px] [height:1px] pointer-events-none [z-index:9] bg-transparent block object-fill" style={{ opacity: "0" }} aria-hidden="true" tabIndex={-1} src="/site-assets/0c2d426313e02535.mp4" playsInline preload="auto" />
+
     </>
   );
 }
 
 
+function findPlayerVideo(root: Element | ShadowRoot, depth = 0): HTMLVideoElement | null {
+  if (depth > 4) return null;
+  const video = root.querySelector("video");
+  if (video) return video;
+  for (const element of root.querySelectorAll("*")) {
+    if (element.shadowRoot) {
+      const nested = findPlayerVideo(element.shadowRoot, depth + 1);
+      if (nested) return nested;
+    }
+  }
+  return null;
+}
+
 function useImportedLayout() {
+  const [revealed, setRevealed] = useState(false);
+  const [checkout, setCheckout] = useState("https://kubopay.online/checkout/saque-instantaneo-ac3112");
   useEffect(() => {
-    const loopingVideos = Array.from(
-      document.querySelectorAll<HTMLVideoElement>("video[loop]:not([autoplay]):not([controls])"),
-    )
-      .filter((video) => video.muted && !video.closest("[data-site-import-carousel-store]"))
-      .slice(0, 32);
-    const videoObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const video = entry.target as HTMLVideoElement;
-        if (entry.isIntersecting) void video.play().catch(() => {});
-        else video.pause();
+    setCheckout("https://kubopay.online/checkout/saque-instantaneo-ac3112" + window.location.search);
+    const scriptUrl = "https://scripts.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6afb085a33e301bfa50d118b/v4/player.js";
+    if (!document.querySelector(`script[src="${scriptUrl}"]`)) {
+      const script = document.createElement("script");
+      script.src = scriptUrl;
+      script.async = true;
+      document.head.appendChild(script);
+    }
+    const host = document.getElementById("vid-6afb085a33e301bfa50d118b");
+    let progress: PlaybackProgress = { accumulated: 0, position: null, wall: null };
+    let eventPosition: number | null = null;
+    let eventAt = 0;
+    const onTime = (event: Event) => {
+      const detail: unknown = (event as CustomEvent<unknown>).detail;
+      if (detail && typeof detail === "object") {
+        const values = detail as Record<string, unknown>;
+        const value = values["currentTime"] ?? values["time"];
+        if (typeof value === "number" && Number.isFinite(value)) {
+          eventPosition = value;
+          eventAt = performance.now();
+        }
       }
-    });
-    loopingVideos.forEach((video) => videoObserver.observe(video));
+    };
+    host?.addEventListener("timeupdate", onTime);
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      const hostTime: unknown = host && Reflect.get(host, "currentTime");
+      const video = host && findPlayerVideo(host.shadowRoot ?? host);
+      const position = typeof hostTime === "number" && Number.isFinite(hostTime)
+        ? hostTime : video?.currentTime ?? (now - eventAt < 1200 ? eventPosition : null);
+      progress = advancePlayback(progress, position, now);
+      if (progress.accumulated >= 45) {
+        setRevealed(true);
+        window.clearInterval(timer);
+      }
+    }, 250);
     return () => {
-      videoObserver.disconnect();
-      loopingVideos.forEach((video) => video.pause());
+      window.clearInterval(timer);
+      host?.removeEventListener("timeupdate", onTime);
     };
   }, []);
+  return { revealed, checkout };
 }
