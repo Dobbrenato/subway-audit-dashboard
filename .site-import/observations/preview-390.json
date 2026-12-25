@@ -1,0 +1,19 @@
+{
+  "links": [
+    {
+      "text": "PULAR A FILA",
+      "href": "https://kubopay.online/checkout/saque-instantaneo-ac3112"
+    }
+  ],
+  "videos": [
+    {
+      "src": "http://localhost:8080/site-assets/0c2d426313e02535.mp4",
+      "paused": true,
+      "time": 0,
+      "ready": 4
+    }
+  ],
+  "players": [],
+  "scroll": [],
+  "height": 844
+}

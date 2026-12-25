@@ -1,0 +1,64 @@
+{
+  "route": "/",
+  "source": "https://subwayauditoria.vercel.app/",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 1800
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "scroll_container": "document.scrollingElement",
+  "observations": [
+    {
+      "item": "Confirmation heading, message, glowing borders and portrait media",
+      "trigger": "Open page; wheel to bottom and return",
+      "expected": "Source layout and portrait video visible",
+      "status": "passed",
+      "evidence": [
+        "source-390-video-blocked.png",
+        "preview-390-video-blocked.png"
+      ],
+      "notes": "Initial media-internals probe failed because provider uses a closed shadow root; screenshots show live video on both pages."
+    },
+    {
+      "item": "Desktop and phone navigation / menus",
+      "status": "not applicable",
+      "notes": "No navigation, menu, popup, accordion, tabs or carousel appears in the source."
+    },
+    {
+      "item": "Video playback and pause",
+      "status": "pending",
+      "notes": "Real playback API check in progress; initial open-shadow query was unsuitable."
+    },
+    {
+      "item": "PULAR A FILA",
+      "trigger": "45 seconds of accumulated continuous playback",
+      "expected": "Reveal checkout link; preserve query string",
+      "status": "pending",
+      "destination": "https://kubopay.online/checkout/saque-instantaneo-ac3112",
+      "notes": "Initial hidden state restored. No checkout submission performed."
+    },
+    {
+      "item": "Reduced motion",
+      "status": "passed",
+      "notes": "Captured source stylesheet contains a reduced-motion rule disabling repeated CTA pulse."
+    }
+  ],
+  "assets": [
+    {
+      "source": "https://images.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6afb085a33e301bfa50d118b/thumbnail.jpg",
+      "local": "/site-assets/8418c1594a1a33f3.jpg",
+      "notes": "Captured static fallback replaced by original hosted VTurb player."
+    }
+  ],
+  "remaining": [
+    "Full payment transaction not tested; checkout remains external.",
+    "Facebook and UTMify tracking scripts were not copied by the page importer."
+  ],
+  "motion_gaps": [],
+  "normal_flow_replacements": []
+}
