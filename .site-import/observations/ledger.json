@@ -31,16 +31,16 @@
     },
     {
       "item": "Video playback and pause",
-      "status": "pending",
-      "notes": "Real playback API check in progress; initial open-shadow query was unsuitable."
+      "status": "passed",
+      "notes": "Source and preview desktop/phone player clicks pause and resume playback. Real playback and 45-second reveal verified on desktop; separate phone check verified the reveal and intercepted checkout destination."
     },
     {
       "item": "PULAR A FILA",
       "trigger": "45 seconds of accumulated continuous playback",
       "expected": "Reveal checkout link; preserve query string",
-      "status": "pending",
+      "status": "passed",
       "destination": "https://kubopay.online/checkout/saque-instantaneo-ac3112",
-      "notes": "Initial hidden state restored. No checkout submission performed."
+      "notes": "Source and preview desktop/phone player clicks pause and resume playback. Real playback and 45-second reveal verified on desktop; separate phone check verified the reveal and intercepted checkout destination."
     },
     {
       "item": "Reduced motion",
