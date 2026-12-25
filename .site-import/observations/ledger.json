@@ -1,0 +1,100 @@
+{
+  "route": "/",
+  "source": "https://subwayauditoria.vercel.app/",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 1800
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "scroll_container": "document.scrollingElement",
+  "observations": [
+    {
+      "item": "Confirmation heading, message, glowing borders and portrait media",
+      "trigger": "Open page; wheel to bottom and return",
+      "expected": "Source layout and portrait video visible",
+      "status": "passed",
+      "evidence": [
+        "source-390-video-blocked.png",
+        "preview-390-video-blocked.png"
+      ],
+      "notes": "Initial media-internals probe failed because provider uses a closed shadow root; screenshots show live video on both pages."
+    },
+    {
+      "item": "Desktop and phone navigation / menus",
+      "status": "not applicable",
+      "notes": "No navigation, menu, popup, accordion, tabs or carousel appears in the source."
+    },
+    {
+      "item": "Video playback and pause",
+      "status": "passed",
+      "notes": "Passed on source and preview at both desktop and phone sizes: advancing real playback, pause/resume, 45-second checkout reveal and preserved destination query.",
+      "evidence": [
+        "source-1280-playback.json",
+        "source-390-playback.json",
+        "preview-1280-playback.json",
+        "preview-390-playback.json"
+      ]
+    },
+    {
+      "item": "PULAR A FILA",
+      "trigger": "45 seconds of accumulated continuous playback",
+      "expected": "Reveal checkout link; preserve query string",
+      "status": "passed",
+      "destination": "https://kubopay.online/checkout/saque-instantaneo-ac3112",
+      "notes": "Passed on source and preview at both desktop and phone sizes: advancing real playback, pause/resume, 45-second checkout reveal and preserved destination query.",
+      "evidence": [
+        "source-1280-playback.json",
+        "source-390-playback.json",
+        "preview-1280-playback.json",
+        "preview-390-playback.json"
+      ]
+    },
+    {
+      "item": "Reduced motion",
+      "status": "passed",
+      "notes": "Captured source stylesheet contains a reduced-motion rule disabling repeated CTA pulse."
+    },
+    {
+      "item": "Visible video control",
+      "trigger": "Click video center to pause; click again to resume",
+      "expected": "Playback pauses then advances",
+      "status": "passed",
+      "layouts": [
+        "desktop",
+        "phone"
+      ],
+      "evidence": [
+        "source-1280-sound.json",
+        "source-390-sound.json",
+        "preview-1280-sound.json",
+        "preview-390-sound.json"
+      ]
+    },
+    {
+      "item": "Checkout click",
+      "trigger": "Click revealed PULAR A FILA",
+      "expected": "External checkout URL with original query",
+      "status": "passed",
+      "layout": "phone",
+      "notes": "Navigation intercepted before contacting checkout; confirmed utm_source=import-check survived."
+    }
+  ],
+  "assets": [
+    {
+      "source": "https://images.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6afb085a33e301bfa50d118b/thumbnail.jpg",
+      "local": "/site-assets/8418c1594a1a33f3.jpg",
+      "notes": "Captured static fallback replaced by original hosted VTurb player."
+    }
+  ],
+  "remaining": [
+    "Full payment transaction not tested; checkout remains external.",
+    "Facebook and UTMify tracking scripts were not copied by the page importer."
+  ],
+  "motion_gaps": [],
+  "normal_flow_replacements": []
+}

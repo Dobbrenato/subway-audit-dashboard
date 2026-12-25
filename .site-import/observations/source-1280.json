@@ -1,0 +1,17 @@
+{
+  "links": [
+    {
+      "text": "\n      \n      PULAR A FILA\n      \n    ",
+      "href": "https://subwayauditoria.vercel.app/?utm_source=organic&utm_campaign=&utm_medium=&utm_content=&utm_term="
+    }
+  ],
+  "videos": [],
+  "players": [
+    {
+      "html": "<vturb-smartplayer id=\"vid-6afb085a33e301bfa50d118b\" style=\"display: block; margin: 0px auto; width: 100%; max-width: var(--player-vertical-width, 400px); --fakebar-background-color: #085D8A; --fakebar-height: 10px; --resume-background-color: #085D8A; --resume-foreground-color: #FFFFFF; --style-background: #1890FF; --style-background-100: #1890FFff; --style-background-90: #1890FFe6; --style-background-80: #1890FFcc; --style-background-70: #1890FFb3; --style-background-60: #1890FF99; --style-background-50: #1890FF80; --style-background-opacity: var(--style-background-80); --style-foreground: #FFFFFF; --style-foreground-100: #FFFFFFff; --style-foreground-90: #FFFFFFe6; --style-foreground-80: #FFFFFFcc; --style-foreground-70: #FFFFFFb3; --style-foreground-60: #FFFFFF99; --style-foreground-50: #FFFFFF80; --style-foreground-opacity: var(--style-foreground-80); --player-border-radius: 0px; --bigplay-background: #1890FF; --bigplay-background-hover: rgb(0, 113, 218);\" original-id=\"vid-6afb085a33e301bfa50d118b\" vturb-player-intersection-element=\"\"><div class=\"thumbnail\" style=\"position: relative; width: 100%; padding: 177.22% 0 0; z-index: 0;\"><img class=\"thumbnail-image\" src=\"https://images.converteai.net/488e58f1-4783-4d56-b356-8404d24780ca/players/6afb085a33e301bfa50d118b/thumbnail.jpg\" style=\" position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block;  \"></div></vturb-smartplayer>",
+      "shadow": null
+    }
+  ],
+  "scroll": [],
+  "height": 1800
+}
